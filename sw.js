@@ -1,6 +1,6 @@
 // Guarda o app no iPhone para abrir sem internet.
 // Ao mudar o app, troque o número da versão abaixo.
-const CACHE = 'universe-v1';
+const CACHE = 'universe-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest',
   './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png'];
 

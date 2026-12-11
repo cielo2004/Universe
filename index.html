@@ -151,6 +151,8 @@ details[open] summary::after{content:"–"}
 .kv+.kv{border-top:1px solid var(--line)}
 .kv b{font-family:"Inter Tight";font-weight:700;white-space:nowrap}
 label.f{display:block;font-size:14px;color:var(--soft);margin:14px 0 6px}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;max-width:100%;text-align:left;line-height:24px}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
 input[type=date],select{font:16px Inter,sans-serif;padding:12px 14px;border-radius:14px;border:0;background:var(--card2);color:var(--ink);min-height:48px;width:100%}
 .sync{font-size:13px;color:var(--soft);margin-top:16px}
 .setup{background:var(--accent);color:var(--onaccent);border-radius:24px;padding:20px;margin-bottom:14px}
@@ -311,7 +313,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
     <div class="card"><h3>Ajustes</h3>
       <label class="f" for="cfgDate">Comecei em</label><input type="date" id="cfgDate">
       <label class="f" for="cfgWake">Hoje eu costumo acordar por volta de</label>
-      <select id="cfgWake"><option value="780">13h</option><option value="750">12h30</option><option value="720">12h</option><option value="690" selected>11h30</option><option value="660">11h</option></select>
+      <select id="cfgWake"><option value="270">4h30</option><option value="300">5h</option><option value="330">5h30</option><option value="360">6h</option><option value="390">6h30</option><option value="420">7h</option><option value="450">7h30</option><option value="480">8h</option><option value="510">8h30</option><option value="540">9h</option><option value="570">9h30</option><option value="600">10h</option><option value="630">10h30</option><option value="660">11h</option><option value="690" selected>11h30</option><option value="720">12h</option><option value="750">12h30</option><option value="780">13h</option><option value="810">13h30</option><option value="840">14h</option><option value="870">14h30</option><option value="900">15h</option></select>
       <label class="f" for="cfgWeek">Semana do treino</label>
       <select id="cfgWeek"></select>
       <p class="muted" style="font-size:13px;margin:6px 0 0">O treino avança sozinho a cada 7 dias. Mude aqui se faltou ou adiantou uma semana.</p>
@@ -422,6 +424,7 @@ function info(d){
 }
 function phases(){
   const out=[];let w=wakeStart(),i=0;
+  if(w<=600)return [{from:0,to:null,wake:w,bed:w-480}];
   while(w>600){out.push({from:i*4,to:i*4+3,wake:w,bed:w-480});w-=30;i++}
   out.push({from:i*4,to:i*4+3,wake:600,bed:120});
   out.push({from:(i+1)*4,to:null,wake:'9h30–10h',bed:'1h–1h30'});
